@@ -68,7 +68,7 @@ def main_page(request):
     """
     Home page (port of the old Vue main.vue).
     """
-    time.sleep(10)
+    time.sleep(5)
     
     # Ensure we have a few sample resources (first-time setup)
     if not Resource.objects.exists():
@@ -160,6 +160,8 @@ def study_page(request):
     """
     Resource list page (port of the old Vue study.vue), with pagination.
     """
+    time.sleep(5)
+
     qs = Resource.objects.all().order_by('-created_at')
 
     # Search: fuzzy match by title / description / language
@@ -218,7 +220,7 @@ def study_page(request):
 
     # Support AJAX: return only the HTML fragment and statistics
     if request.GET.get('partial') == '1':
-        time.sleep(10)
+        time.sleep(5)
         html = render_to_string('partials/study_list.html', context, request=request)
         return JsonResponse({
             'html': html,
