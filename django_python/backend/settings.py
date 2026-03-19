@@ -34,7 +34,9 @@ SECRET_KEY = 'x@674is!n)o+(enmofkkdi&ok*0d2e9ycksp_=7ji*$ti^!4_u'
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
+
+DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
 # Application definition
