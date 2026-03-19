@@ -13,20 +13,20 @@ Including another URLconf
     1. Import the include() function: from django.conf.urls import url, include
     2. Add a URL to urlpatterns:  url(r'^blog/', include('blog.urls'))
 """
-from django.conf.urls import url, include
+from django.urls import path, re_path, include
 from django.conf import settings
 from django.contrib import admin
 from django.views.static import serve
 
 urlpatterns = [
-    url(r'^admin/', admin.site.urls),
+    path('admin/', admin.site.urls),
     # Frontend pages rendered by Django templates
-    url(r'^', include('web.urls')),
+    re_path(r'^', include('web.urls')),
 ]
 
 # Serve old project's /public/* assets in development (DEBUG=True)
 if settings.DEBUG:
     urlpatterns = urlpatterns + [
-        url(r'^public/(?P<path>.*)$', serve, {'document_root': settings.PUBLIC_DIR}),
-        url(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
+        re_path(r'^public/(?P<path>.*)$', serve, {'document_root': settings.PUBLIC_DIR}),
+        re_path(r'^media/(?P<path>.*)$', serve, {'document_root': settings.MEDIA_ROOT}),
     ]
