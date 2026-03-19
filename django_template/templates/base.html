@@ -5,6 +5,20 @@
     <meta charset="UTF-8">
     <title>{% block title %}Language Learning Platform{% endblock %}</title>
     <link rel="stylesheet" href="{% static 'css/app.css' %}">
+    <!-- 同步阻塞的外部脚本，模拟慢速 CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/lodash@4.17.21/lodash.min.js"></script>
+    <!-- 大量内联脚本在头部执行，阻塞渲染 -->
+    <script>
+    (function() {
+        var end = Date.now() + 1200;
+        var dummy = 0;
+        while (Date.now() < end) {
+            dummy += Math.random() * 1000;
+            dummy = dummy % 999999;
+        }
+        window._initDone = dummy;
+    })();
+    </script>
 </head>
 <body>
 <div id="toast-container"></div>

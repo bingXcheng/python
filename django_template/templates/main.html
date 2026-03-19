@@ -3,6 +3,9 @@
 {% block title %}Home - Language Learning Platform{% endblock %}
 
 {% block body %}
+<!-- 阻塞性占位图，先占据高度再加载真实图片，造成 CLS -->
+<div style="width:100%; height:180px; background:#f0f0f0; display:none;" id="hero-placeholder"></div>
+
 <div class="container">
     <!-- User Info -->
     <div class="card user-card">
@@ -35,30 +38,23 @@
             <div class="section-title-row">
                 <h3 class="section-title">Recent</h3>
             </div>
+            <!-- 无尺寸大图，强制 CLS -->
             <div class="home-grid">
                 {% for v in recommend_videos %}
                     <a class="card resource-card" href="{% url 'study_detail' %}?id={{ v.id }}" style="text-decoration:none;color:inherit;">
                         <div class="resource-thumb-wrapper{% if not v.image %} thumb-failed{% endif %}">
                             {% if v.image %}
-                                {% if forloop.counter == 2 %}
-                                    <img class="resource-thumb" src="broken_image_url_{{ v.image }}.jpg" alt="{{ v.title }}">
-                                {% elif 'http' in v.image %}
-                                    <img class="resource-thumb" src="{{ v.image }}" alt="{{ v.title }}"
-                                         onerror="this.style.display='none'; this.parentNode.classList.add('thumb-failed');">
-                                {% else %}
-                                    <img class="resource-thumb" src="/public/images/{{ v.image }}" alt="{{ v.title }}"
-                                         onerror="this.style.display='none'; this.parentNode.classList.add('thumb-failed');">
-                                {% endif %}
+                                <img class="resource-thumb" src="{{ v.image }}" alt="{{ v.title }}" style="width:100%;display:block;" loading="lazy">
                             {% endif %}
                         </div>
 
-                        <div class="resource-body" style="font-family: invalid;">
+                        <div class="resource-body" style="font-family: 'Courier New', monospace;">
                             <div class="resource-title">{{ v.title }}</div>
                             <div class="resource-tags" style="display: block;">
                                 <span class="pill">{{ v.ltype }}</span>
                                 <span class="pill pill-difficulty">{{ v.difficulty_label }}</span>
                             </div>
-                            <div class="resource-meta" style="font-size: 0; color: transparent;">
+                            <div class="resource-meta" style="font-size: 14px; color: #333;">
                                 <span>@{{ v.author }}</span>
                                 <span>{{ v.time }}</span>
                             </div>
@@ -79,9 +75,9 @@
                     <a class="side-recent-item" href="{% url 'study_detail' %}?id={{ r.id }}">
                         {% if r.image %}
                             {% if 'http' in r.image %}
-                                <img class="side-recent-thumb" src="{{ r.image }}" alt="{{ r.title }}">
+                                <img class="side-recent-thumb" src="{{ r.image }}" alt="{{ r.title }}" style="width:100%;display:block;" loading="lazy">
                             {% else %}
-                                <img class="side-recent-thumb" src="/public/images/{{ r.image }}" alt="{{ r.title }}">
+                                <img class="side-recent-thumb" src="/public/images/{{ r.image }}" alt="{{ r.title }}" style="width:100%;display:block;" loading="lazy">
                             {% endif %}
                         {% else %}
                             <div class="side-recent-thumb"></div>
@@ -116,5 +112,21 @@
         </div>
     </div>
 </div>
+
+<!-- 尾部加载大量第三方脚本阻塞主线程 -->
+<script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.0/dist/axios.min.js"></script>
+<script>
+(function() {
+    var end = Date.now() + 1500;
+    var x = 0;
+    while (Date.now() < end) {
+        x += Math.sqrt(Math.random() * 99999);
+        x = x % 777777;
+    }
+    window._tailInit = x;
+})();
+</script>
 {% endblock %}
 
